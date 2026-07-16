@@ -1,6 +1,7 @@
 import { useState } from "react";
 import Header from "./header";
 import PersonalInfo from "./components/forms/PersonalInfoForm";
+import EducationForm from "./components/forms/EducationForm";
 import ExperienceForm from "./components/forms/ExperienceForm";
 
 import "./App.css";
@@ -12,6 +13,7 @@ function App() {
         <div className="mx-20 my-10">
           <Header />
           <PersonalInfo />
+          <EducationForm />
           <ExperienceForm />
         </div>
       </div>
