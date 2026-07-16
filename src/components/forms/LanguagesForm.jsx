@@ -14,7 +14,7 @@ function AddLanguageToWeb({ lang, remove }) {
           id="languageBtn"
           type="button"
           onClick={remove}
-          className="bg-sky-400 p-4"
+          className="bg-slate-700 px-5 py-2 text-center text-white font-medium rounded-sm hover:bg-red-500"
         >
           {lang.language}
         </button>
