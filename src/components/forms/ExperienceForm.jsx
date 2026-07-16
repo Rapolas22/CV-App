@@ -155,7 +155,7 @@ function ExperienceForm() {
   }
 
   return (
-    <div className="flex flex-col">
+    <div className="flex flex-col mb-10">
       <div className="flex flex-col border-b-2 pb-2 mb-4">
         <h2 className="text-xl font-bold">Experience</h2>
       </div>
