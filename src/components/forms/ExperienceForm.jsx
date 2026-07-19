@@ -1,4 +1,5 @@
 import { useState } from "react";
+import GetCorrectDateFormat from "../../DateFormatting";
 
 const stylingForTheInputs =
   "rounded-sm bg-gray-100 border border-gray-300 px-2 py-1 focus:outline-blue-400";
@@ -14,35 +15,10 @@ class ExperienceCard {
 }
 
 function AddCardToWeb({ card }) {
-  const month = [
-    "Jan",
-    "Feb",
-    "Mar",
-    "Apr",
-    "May",
-    "Jun",
-    "Jul",
-    "Aug",
-    "Sep",
-    "Oct",
-    "Nov",
-    "Dec",
-  ];
-
-  const start = new Date(card.startDate);
-  const startMonth = month[start.getMonth()];
-  const startYear = start.getFullYear();
-
-  const end = new Date(card.endDate);
-  const endMonth = month[end.getMonth()];
-  const endYear = end.getFullYear();
-
   return (
     <div className="flex flex-col p-6 rounded-sm bg-gray-100 border border-gray-300 mb-5">
       <h1 class="mb-0 text-[32px] font-bold tracking-tight ">{card.role}</h1>
-      <div>
-        {startMonth} {startYear} - {endMonth} {endYear}
-      </div>
+      <div>{GetCorrectDateFormat(card)}</div>
     </div>
   );
 }
@@ -141,12 +117,11 @@ const CreateExperienceCard = ({ onSave, onCancel }) => {
   );
 };
 
-function ExperienceForm() {
-  const [cards, setCards] = useState([]);
+function ExperienceForm({ data, setData }) {
   const [showForm, setShowForm] = useState(false);
 
   function handleSave(newCard) {
-    setCards([...cards, newCard]);
+    setData([...data, newCard]);
     setShowForm(false);
   }
 
@@ -161,7 +136,7 @@ function ExperienceForm() {
       </div>
 
       <div id="content">
-        {cards.map((card, index) => (
+        {data.map((card, index) => (
           <AddCardToWeb key={index} card={card} />
         ))}
 

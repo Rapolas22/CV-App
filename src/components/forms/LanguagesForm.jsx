@@ -23,16 +23,14 @@ function AddLanguageToWeb({ lang, remove }) {
   );
 }
 
-function LanguagesForm() {
-  const [languages, setLanguages] = useState([]);
-
+function LanguagesForm({ langPreview, setLangPrev }) {
   function SetNewLanguages(language) {
-    setLanguages([...languages, language]);
+    setLangPrev([...langPreview, language]);
   }
 
   function handleRemove(index) {
-    const newList = languages.filter((item, i) => i !== index);
-    setLanguages(newList);
+    const newList = langPreview.filter((item, i) => i !== index);
+    setLangPrev(newList);
   }
 
   function KeyDownOperation(event) {
@@ -57,13 +55,15 @@ function LanguagesForm() {
       </div>
 
       <div id="content" className="flex flex-row flex-wrap gap-4 mt-2.5">
-        {languages.map((language, index) => (
-          <AddLanguageToWeb
-            key={index}
-            lang={language}
-            remove={() => handleRemove(index)}
-          />
-        ))}
+        {langPreview.map((language, index) =>
+          language.language !== "" ? (
+            <AddLanguageToWeb
+              key={index}
+              lang={language}
+              remove={() => handleRemove(index)}
+            />
+          ) : null,
+        )}
       </div>
     </div>
   );
